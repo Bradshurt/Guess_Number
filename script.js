@@ -4,9 +4,14 @@ const main = document.querySelector("main");
 const guesses = document.querySelector(".guesses");
 const lastResult = document.querySelector(".lastresult");
 const low0rHi = document.querySelector(".low0rhi");
+const presentation = document.querySelector(".presentation");
+const startGame = document.querySelector(".start_game");
+const form = document.querySelector(".form");
+const restartClose = document.querySelector(".restart_close");
 
 const guessSubmit = document.querySelector(".guesssubmit");
 const guessField = document.querySelector(".guessfield");
+const resultParas = document.querySelector(".resultparas");
 const alert = document.querySelector(".alert");
 const show = document.querySelector('.show');
 
@@ -18,6 +23,7 @@ let resetButton;
 function checkGuess () {
     const userGuess = Number(guessField.value);
     previousGuesses.push(userGuess);
+    resultParas.classList.add("active_result");
     guesses.textContent = `${previousGuesses.length === 1 ? "Proposition précédente :" : "Propositions précédentes :"} ${previousGuesses.join("; ")}`;
     const remaining = 10 - guessCount;
     show.textContent =`Il vous reste ${remaining} ${(remaining) === 1 ? "essai !": "essais !"}`;
@@ -69,22 +75,44 @@ function handlePart(){
     if(!verifyInputValu(value)) return;
     checkGuess();
 }
-guessSubmit.addEventListener('click', handlePart);
+function handleClickKeydown (){
+    guessSubmit.addEventListener('click', handlePart);
 
-guessField.addEventListener("keydown", (e) => {
-    if(e.key === "Enter") {
-        handlePart();
-    }
-});
+    guessField.addEventListener("keydown", (e) => {
+        if(e.key === "Enter") {
+            handlePart();
+        }
+    });
+}
+
+startGame.addEventListener("click", () => {
+    form.classList.add("active_form");
+    presentation.classList.add("hide_presentation");
+    handleClickKeydown();
+})
+
 
 function setGameOver() {
     guessField.disabled = true;
     guessSubmit.disabled = true;
-    resetButton = document.createElement("button");
-    resetButton.classList.add("reset_button");
-    resetButton.textContent = "Démarrer une nouvelle partie";
-    main.appendChild(resetButton);
-    resetButton.addEventListener('click', resetGame);
+    restartClose.classList.add("display");
+    handleButton = document.querySelectorAll(".restart_close button");
+    handleButton.forEach(element => {
+        if(element.value === "restart"){
+            const restart = document.querySelector(".restart_game");
+            restart.addEventListener('click', resetGame);
+        } else if(element.value === "close"){
+            const close = document.querySelector(".close_game");
+            close.addEventListener('click', () =>{
+                form.classList.remove("active_form");
+                resultParas.classList.remove("active_result");
+                restartClose.classList.remove("display");
+                presentation.classList.remove("hide_presentation");
+                resetGame();
+            })
+        }
+    });
+    
 }
 
 function resetGame() {
@@ -95,12 +123,13 @@ function resetGame() {
         resetPara.textContent = "";
     }
 
-    resetButton.remove();
+    restartClose.classList.remove("display");
 
     guessField.disabled = false;
     guessSubmit.disabled = false;
     guessField.value = "";
 
+    resultParas.classList.remove("active_result");
     lastResult.classList.add("reset");
     lastResult.classList.remove("success", "error");
     low0rHi.classList.add("reset");

@@ -29,35 +29,54 @@ main .presentation{
     align-items: center;
     gap: 10px;
 }
+.presentation.hide_presentation{
+    display: none;
+}
 .presentation h1{
     font-size: 20px;
     margin: 0 0 10px 0 ;
     width: 70%;
     text-align: center;
 }
+.presentation .start_game{
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+}
 .presentation P {
     margin: auto;
     text-align: center;
     width: 85%;
 }
+
 main .form{
-    display: flex;
-    flex-direction: row;
+    display: none;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     width: 100%;
     gap: 10px;
 }
-.form input {
+.form_input{
+    display: flex;
+    width: 100%;
+    gap: 10px;
+}
+.form.active_form{
+    display: flex;
+}
+.form_input input {
     padding: 10px;
     border: 1px solid #aaa;
     border-radius: 20px;
     text-align: center;
 }
-.form input[type="number"]{
+.form_input input[type="number"]{
     width: 70%;
 }
-.form input[type="submit"]{
+.form_input input[type="submit"]{
     width: 30%;
     cursor: pointer;
 }
@@ -73,11 +92,14 @@ main .form{
     border-radius: 10px;
 }
 .resultparas{
-    display: flex;
+    display: none;
     flex-direction: column;
     align-items: center;
     width: 100%;
     gap: 2px;
+}
+.resultparas.active_result{
+    display: flex;
 }
 .resultparas p {
     margin: 0;
@@ -100,7 +122,7 @@ main .form{
 }
 .success{
     background-color: #d1e7dd;
-    border: #9ec5fe;
+    border: 1px solid #9ec5fe;
     color: #0a3664;
 }
 .error{
@@ -112,6 +134,35 @@ main .form{
     background-color: #cff4fc;
     border: 1px solid #b9dde5;
     color: #255160;
+}
+.restart_close{
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 5px;
+}
+.restart_close.display{
+    display: flex;
+}
+.restart_close button{
+    padding: 10px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+}
+.restart_game{
+    background-color: #d1e7dd;
+    border: 1px solid #9ec5fe;
+    color: #0a3664;
+}
+.close_game{
+    background-color: #f8d7da;
+    border: 1px solid #f1aeb5;
+    color: #58151c;
+}
+.btn-icon {
+    display: none;
 }
 
 @media (max-width: 768px){
@@ -133,19 +184,45 @@ main .form{
     .presentation{
         width: 100%;
     }
-    main .form{
+    .form{
         display: flex;
-        flex-direction: column;
+        align-items: center;
+        text-align: center;
         width: 100%;
     }
-    .form input[type="number"]{
+    .alert{
+        width: 95%;
+    }
+    .form_input{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+    .form_input input[type="number"]{
         width: 90%;
         font-size: 16px;
     }
-    .form input[type="submit"]{
-        width: 100%;
+    .form_input input[type="submit"]{
+        width: 90%;
     }
     .resultparas p{
         width: 90%;
+    }
+}
+@media (max-width: 480px) {
+    .restart_game{
+        width: 100%;
+    }
+    .close_game{
+        width: 100%;
+
+    }
+    .btn-text {
+        display: none;
+    }
+    .btn-icon {
+        display: inline;
     }
 }

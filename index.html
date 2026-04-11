@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0 maximum-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <title>Mini Jeu</title>
+    <title>Guess the number</title>
 </head>
 <body>
     
     <main>
         <div class="presentation">
             <h1>Bienvenue dans le jeu devine un nombre !</h1>
-            <p>Le but du jeu est de déviner un nombre entre 1 et 100.</p>
+            <button class="start_game">
+                Commencer une partie <i class="fa-solid fa-angle-right"></i>
+            </button>
         </div>
         <div class="form">
-            <input type="number" min="1" max="100" required id="guessField" class="guessfield">
-            <input type="submit" value="Proposer" class="guesssubmit">
+            <p>Le but du jeu est de déviner un nombre entre 1 et 100.</p>
+            <div class="form_input">
+                <input type="number" min="1" max="100" required id="guessField" class="guessfield">
+                <input type="submit" value="Proposer" class="guesssubmit">
+            </div>
         </div>
         <div class="alert"></div>
 
@@ -24,6 +30,17 @@
             <p class="guesses"></p>
             <p class="lastresult"></p>
             <p class="low0rhi"></p>
+        </div>
+        <div class="restart_close">
+            <button class="restart_game" value="restart">
+                <span class="btn-text">Recommencer une partie</span>
+                <i class="btn-icon fa-solid fa-rotate-right"></i>
+            </button>
+
+            <button class="close_game" value="close">
+                <span class="btn-text">Fermer le jeu</span>
+                <i class="btn-icon fa-solid fa-xmark"></i>
+            </button>
         </div>
     </main>
 
