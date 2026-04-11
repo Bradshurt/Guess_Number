@@ -140,6 +140,7 @@ main .form{
     }
     .form input[type="number"]{
         width: 90%;
+        font-size: 16px;
     }
     .form input[type="submit"]{
         width: 100%;
