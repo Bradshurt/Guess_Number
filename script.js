@@ -25,7 +25,7 @@ function checkGuess () {
     previousGuesses.push(userGuess);
     resultParas.classList.add("active_result");
     guesses.textContent = `${previousGuesses.length === 1 ? "Proposition précédente :" : "Propositions précédentes :"} ${previousGuesses.join("; ")}`;
-    const remaining = 10 - guessCount;
+    const remaining = 5 - guessCount;
     show.textContent =`Il vous reste ${remaining} ${(remaining) === 1 ? "essai !": "essais !"}`;
 
     if (userGuess === randomNumber) {
@@ -37,7 +37,7 @@ function checkGuess () {
         low0rHi.classList.remove("error", "info");
 
         setGameOver();
-    } else if (guessCount === 10) {
+    } else if (guessCount === 5) {
         lastResult.textContent = "!!! vous avez perdu !!!";
         setGameOver();
     } else {
