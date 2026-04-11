@@ -113,3 +113,38 @@ main .form{
     border: 1px solid #b9dde5;
     color: #255160;
 }
+
+@media (max-width: 768px){
+    body{
+        display: flex;
+        background-color: white;
+    }
+    main{
+        margin: 20px;
+        padding:20px 10px;
+    }
+    main .presentation {
+        display: flex;
+        width: 100%;
+    }
+    .presentation h1 {
+        width: 100%;
+    }
+    .presentation{
+        width: 100%;
+    }
+    main .form{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+    .form input[type="number"]{
+        width: 90%;
+    }
+    .form input[type="submit"]{
+        width: 100%;
+    }
+    .resultparas p{
+        width: 90%;
+    }
+}
