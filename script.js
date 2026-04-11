@@ -12,7 +12,7 @@ const restartClose = document.querySelector(".restart_close");
 const guessSubmit = document.querySelector(".guesssubmit");
 const guessField = document.querySelector(".guessfield");
 const resultParas = document.querySelector(".resultparas");
-const alert = document.querySelector(".alert");
+const alertBox = document.querySelector(".alert");
 const show = document.querySelector('.show');
 
 let guessCount = 1;
@@ -59,14 +59,14 @@ function checkGuess () {
 
 function verifyInputValu(value) {
     if (value <1 || value > 100) {
-        alert.textContent = "Veuillez saisir un nombre entre 1 et 100 !";
-        alert.classList.toggle("active");
+        alertBox.textContent = "Veuillez saisir un nombre entre 1 et 100 !";
+        alertBox.classList.add("active");
         guessField.value = "";
         guessField.focus();
         return false;
     };
-    alert.textContent = "";
-    alert.classList.remove("active")
+    alertBox.textContent = "";
+    alertBox.classList.remove("active");
     return true;
 }
 
@@ -75,20 +75,17 @@ function handlePart(){
     if(!verifyInputValu(value)) return;
     checkGuess();
 }
-function handleClickKeydown (){
-    guessSubmit.addEventListener('click', handlePart);
+guessSubmit.addEventListener('click', handlePart);
 
-    guessField.addEventListener("keydown", (e) => {
-        if(e.key === "Enter") {
-            handlePart();
-        }
-    });
-}
+guessField.addEventListener("keydown", (e) => {
+    if(e.key === "Enter") {
+        handlePart();
+    }
+});
 
 startGame.addEventListener("click", () => {
     form.classList.add("active_form");
     presentation.classList.add("hide_presentation");
-    handleClickKeydown();
 })
 
 
@@ -129,6 +126,8 @@ function resetGame() {
     guessSubmit.disabled = false;
     guessField.value = "";
 
+    alertBox.textContent = "";
+    alertBox.classList.remove("active");
     resultParas.classList.remove("active_result");
     lastResult.classList.add("reset");
     lastResult.classList.remove("success", "error");

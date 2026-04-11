@@ -80,8 +80,8 @@ main .form{
     width: 30%;
     cursor: pointer;
 }
-.active{
-    display: flex;
+.alert{
+    display: none;
     justify-content: center;
     align-items: center;
     width: 100%;
@@ -90,6 +90,9 @@ main .form{
     border: 1px solid #f1aeb5;
     color: #58151c;
     border-radius: 10px;
+}
+.alert.active{
+    display: flex;
 }
 .resultparas{
     display: none;
